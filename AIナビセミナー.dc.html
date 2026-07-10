@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <meta name="description" content="AIをカーナビの進化に例えて、ChatGPT・Claude・Gemini・エージェント・ロボットまでを経営者の視点で理解するセミナー資料">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <script src="./image-slot.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: 'Noto Sans JP', sans-serif; }
+    a { color: #0a4a42; text-decoration: none; }
+    a:hover { color: #c2660b; }
+    ::selection { background: #f0d9b8; }
+  </style>
+</helmet>
+
+<div style="background:#faf7f1; color:#2d3f5e; line-height:1.8; font-size:16px; min-height:100vh;">
+
+  <!-- Header -->
+  <header style="background:#16233b; padding:64px 24px 96px; text-align:center; position:relative; overflow:hidden;">
+    <div style="position:absolute; left:0; right:0; bottom:0; height:6px; background:repeating-linear-gradient(90deg, #c2660b 0 28px, transparent 28px 56px); opacity:0.6;"></div>
+    <div style="max-width:820px; margin:0 auto; position:relative;">
+      <div style="display:inline-flex; align-items:center; gap:10px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); color:#e8c99a; padding:7px 18px; border-radius:999px; font-family:'Space Grotesk',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:0.08em; margin-bottom:28px;">FPplants セミナー資料 ｜ 2026年7月11日</div>
+      <h1 style="font-size:clamp(1.9rem, 4.6vw, 2.9rem); font-weight:900; line-height:1.35; margin:0 0 22px; color:#fbf8f3; letter-spacing:0.01em;">AIチャットからAGIへ<br>カーナビでわかるAIの現在地</h1>
+      <p style="color:#a9b8ce; font-size:1.05rem; max-width:660px; margin:0 auto 34px;">
+        AIを難しい技術用語ではなく、誰もが使ったことのある<strong style="color:#e8c99a; font-weight:700;">車のナビ</strong>に置き換えて理解する。<br>
+        ChatGPT・Claude・Gemini の違い、エージェント、AGI、ロボットまで——<br>
+        「自社ではどこまで任せてよいか」を実務の視点で整理します。
+      </p>
+      <div style="background:#fbf8f3; border-radius:14px; padding:26px 30px; max-width:760px; margin:0 auto; font-size:1.02rem; text-align:left; color:#2d3f5e; box-shadow:0 20px 50px rgba(0,0,0,0.25);">
+        AIは「目的地を教えるカーナビ」から、<strong style="color:#0a4a42;">決められた手順を走るワークフロー</strong>、
+        「運転を手伝う副操縦士」を経て、<strong style="color:#0a4a42;">「目的を理解して旅を完遂する運転パートナー」</strong>へ進化し、
+        その次にAIは<strong style="color:#c2660b;">ロボットという身体</strong>を持って現実世界へ出ていく。
+      </div>
+    </div>
+    <div style="max-width:900px; margin:40px auto 0; border-radius:16px; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,0.35);">
+      <image-slot id="hero-photo" style="width:100%; height:340px;" shape="rect" placeholder="セミナー用のヒーロー写真をドロップ（車のダッシュボード／ナビ画面など）"></image-slot>
+    </div>
+  </header>
+
+  <!-- Sticky nav -->
+  <nav style="position:sticky; top:0; z-index:100; background:rgba(250,247,241,0.95); backdrop-filter:blur(10px); border-bottom:1px solid #e7e2d6;">
+    <div style="max-width:1100px; margin:0 auto; padding:10px 24px; display:flex; gap:6px; overflow-x:auto;">
+      <sc-for list="{{ navItems }}" as="item" hint-placeholder-count="9">
+        <a href="{{ item.href }}" style="{{ item.style }}">{{ item.label }}</a>
+      </sc-for>
+    </div>
+  </nav>
+
+  <main style="max-width:1100px; margin:0 auto; padding:0 24px;">
+
+    <!-- Updates -->
+    <section id="updates" data-screen-label="最新動向" style="padding:60px 0;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px; display:flex; align-items:center; gap:10px;">2026年7月 最新AIアップデート</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">
+        セミナー直前（2026年7月9〜10日）の主要アップデート。ナビの比喩で言えば、
+        「会話型ナビ」から「何時間も走り続ける運転支援チーム」への進化が一気に加速しています。
+      </p>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-left:4px solid #c2660b; border-radius:12px; padding:28px; margin-bottom:28px;">
+        <h3 style="color:#8a4508; font-size:1rem; margin:0 0 4px; font-weight:800;">この1週間で起きたこと</h3>
+        <p style="font-size:0.75rem; color:#8a93a5; margin:0 0 20px;">最終更新：2026年7月10日</p>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:18px;">
+
+          <div style="background:#faf7f1; border:1px solid #e7e2d6; border-radius:10px; padding:20px;">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#0f6e63; margin-bottom:8px;">OpenAI — 7月9日</div>
+            <h4 style="font-size:0.98rem; font-weight:800; color:#16233b; margin:0 0 10px;">GPT-5.6 &amp; ChatGPT Work</h4>
+            <p style="font-size:0.87rem; color:#6b7a94; margin:0 0 12px;">
+              新フラッグシップ<strong style="color:#2d3f5e;">Sol</strong>、日常向け<strong style="color:#2d3f5e;">Terra</strong>、低コスト<strong style="color:#2d3f5e;">Luna</strong>の3モデルファミリー。
+              <strong style="color:#2d3f5e;">ChatGPT Work</strong>は数時間にわたる複数ステップの業務を自律実行。Slack、Gmail、Google Drive、CRMなどと連携し、ドキュメント・スプレッドシート・プレゼン・Webアプリまで仕上げる。
+            </p>
+            <span style="display:inline-block; font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:5px; background:#f4e0c8; color:#8a4508;">ナビ段階：レベル3 運転支援〜条件付き自律走行</span>
+          </div>
+
+          <div style="background:#faf7f1; border:1px solid #e7e2d6; border-radius:10px; padding:20px;">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#b8621f; margin-bottom:8px;">Anthropic — 7月7日</div>
+            <h4 style="font-size:0.98rem; font-weight:800; color:#16233b; margin:0 0 10px;">Claude Cowork モバイル・Web展開</h4>
+            <p style="font-size:0.87rem; color:#6b7a94; margin:0 0 12px;">
+              デスクトップ限定だった<strong style="color:#2d3f5e;">Claude Cowork</strong>がWeb・iOS・Androidに拡大。
+              クラウドでバックグラウンド実行し、PCを閉じても作業継続。スケジュール実行（例：月曜6時に顧客ブリーフィング作成）やスマホへの承認通知に対応。Cowork利用者の大半はコーディング以外の業務に活用。
+            </p>
+            <span style="display:inline-block; font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:5px; background:#f4e0c8; color:#8a4508;">ナビ段階：レベル3 運転支援〜条件付き自律走行</span>
+          </div>
+
+          <div style="background:#faf7f1; border:1px solid #e7e2d6; border-radius:10px; padding:20px;">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#3b5a7a; margin-bottom:8px;">Google — I/O 2026</div>
+            <h4 style="font-size:0.98rem; font-weight:800; color:#16233b; margin:0 0 10px;">Gemini Spark &amp; Gemini 3.5</h4>
+            <p style="font-size:0.87rem; color:#6b7a94; margin:0 0 12px;">
+              <strong style="color:#2d3f5e;">Gemini Spark</strong>は専用クラウドVM上で24時間稼働するパーソナルエージェント。
+              デバイスがオフラインでもタスクを継続。Gmail、Drive、Chromeと深く統合し、MCP経由でサードパーティアプリにも接続拡大中（現在ベータ・米国中心）。
+            </p>
+            <span style="display:inline-block; font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:5px; background:#fbf0e2; color:#c2660b;">ナビ段階：レベル2〜3 専用ルート＋運転支援</span>
+          </div>
+
+          <div style="background:#faf7f1; border:1px solid #e7e2d6; border-radius:10px; padding:20px;">
+            <div style="font-family:'Space Grotesk',sans-serif; font-size:0.72rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:#8b4b6b; margin-bottom:8px;">xAI / Fable — 2026年7月</div>
+            <h4 style="font-size:0.98rem; font-weight:800; color:#16233b; margin:0 0 10px;">Grok 4.5 &amp; Fable 5</h4>
+            <p style="font-size:0.87rem; color:#6b7a94; margin:0 0 12px;">
+              <strong style="color:#2d3f5e;">Grok 4.5</strong>は推論力とリアルタイム性を強化し、X上の最新動向を踏まえた率直な回答が持ち味。
+              <strong style="color:#2d3f5e;">Fable 5</strong>はマルチモーダルの物語生成を強化し、セミナーや提案書のストーリー構成づくりに活用が広がっています。
+            </p>
+            <span style="display:inline-block; font-size:0.7rem; font-weight:700; padding:3px 10px; border-radius:5px; background:#fbf0e2; color:#c2660b;">ナビ段階：レベル1 会話ナビ</span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Diagram -->
+    <section id="diagram" data-screen-label="進化図" style="padding:60px 0;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px;">AIチャットからロボットまでの進化 — 一枚絵</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">カーナビの進化とAIの進化を並べた全体マップです。</p>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:14px; padding:32px 20px; margin-bottom:28px; overflow-x:auto;">
+        <svg viewBox="0 0 900 300" style="display:block; margin:0 auto; min-width:700px;" xmlns="http://www.w3.org/2000/svg">
+          <rect x="0" y="240" width="900" height="34" rx="4" fill="#f1efe9"/>
+          <line x1="450" y1="240" x2="450" y2="274" stroke="#c2660b" stroke-width="3" stroke-dasharray="12 8"/>
+
+          <g transform="translate(20, 20)">
+            <rect width="118" height="86" rx="10" fill="#f1efe9" stroke="#8b95a1" stroke-width="1.5"/>
+            <text x="59" y="32" text-anchor="middle" fill="#6b7a94" font-size="11" font-weight="700">Lv.0</text>
+            <text x="59" y="52" text-anchor="middle" fill="#16233b" font-size="12" font-weight="700">紙の地図</text>
+            <text x="59" y="70" text-anchor="middle" fill="#8a93a5" font-size="10">AIなし</text>
+            <circle cx="59" cy="222" r="7" fill="#8b95a1"/>
+          </g>
+          <g transform="translate(148, 20)">
+            <rect width="118" height="86" rx="10" fill="#fbf0e2" stroke="#c2660b" stroke-width="1.5"/>
+            <text x="59" y="32" text-anchor="middle" fill="#c2660b" font-size="11" font-weight="700">導入</text>
+            <text x="59" y="52" text-anchor="middle" fill="#16233b" font-size="12" font-weight="700">ルート検索</text>
+            <text x="59" y="70" text-anchor="middle" fill="#8a93a5" font-size="10">検索AI</text>
+            <circle cx="59" cy="222" r="8" fill="#c2660b"/>
+          </g>
+          <g transform="translate(276, 20)">
+            <rect width="118" height="86" rx="10" fill="#fbf0e2" stroke="#c2660b" stroke-width="1.5"/>
+            <text x="59" y="32" text-anchor="middle" fill="#c2660b" font-size="11" font-weight="700">Lv.1</text>
+            <text x="59" y="52" text-anchor="middle" fill="#16233b" font-size="12" font-weight="700">会話ナビ</text>
+            <text x="59" y="70" text-anchor="middle" fill="#8a93a5" font-size="10">AIチャット</text>
+            <circle cx="59" cy="222" r="9" fill="#c2660b"/>
+          </g>
+          <g transform="translate(404, 20)">
+            <rect width="118" height="86" rx="10" fill="#f8ead4" stroke="#a8560a" stroke-width="1.5"/>
+            <text x="59" y="32" text-anchor="middle" fill="#a8560a" font-size="11" font-weight="700">Lv.2</text>
+            <text x="59" y="52" text-anchor="middle" fill="#16233b" font-size="12" font-weight="700">専用ルート</text>
+            <text x="59" y="70" text-anchor="middle" fill="#8a93a5" font-size="10">ワークフロー</text>
+            <circle cx="59" cy="222" r="9" fill="#a8560a"/>
+          </g>
+          <g transform="translate(532, 20)">
+            <rect width="118" height="86" rx="10" fill="#f4e0c8" stroke="#8a4508" stroke-width="1.5"/>
+            <text x="59" y="32" text-anchor="middle" fill="#8a4508" font-size="11" font-weight="700">Lv.3</text>
+            <text x="59" y="52" text-anchor="middle" fill="#16233b" font-size="12" font-weight="700">運転支援</text>
+            <text x="59" y="70" text-anchor="middle" fill="#8a93a5" font-size="10">エージェント</text>
+            <circle cx="59" cy="222" r="10" fill="#8a4508"/>
+          </g>
+          <g transform="translate(660, 20)">
+            <rect width="118" height="86" rx="10" fill="#e6f1ee" stroke="#0f6e63" stroke-width="1.5"/>
+            <text x="59" y="32" text-anchor="middle" fill="#0f6e63" font-size="11" font-weight="700">Lv.4</text>
+            <text x="59" y="52" text-anchor="middle" fill="#16233b" font-size="12" font-weight="700">旅のパートナー</text>
+            <text x="59" y="70" text-anchor="middle" fill="#8a93a5" font-size="10">AGI</text>
+            <circle cx="59" cy="222" r="10" fill="#0f6e63"/>
+          </g>
+          <g transform="translate(788, 20)">
+            <rect width="92" height="86" rx="10" fill="#dcece7" stroke="#0a4a42" stroke-width="1.5"/>
+            <text x="46" y="32" text-anchor="middle" fill="#0a4a42" font-size="11" font-weight="700">Lv.5</text>
+            <text x="46" y="52" text-anchor="middle" fill="#16233b" font-size="11" font-weight="700">ロボット</text>
+            <text x="46" y="70" text-anchor="middle" fill="#8a93a5" font-size="9">身体を持つ</text>
+            <circle cx="46" cy="222" r="11" fill="#0a4a42"/>
+          </g>
+
+          <path d="M 80 118 L 850 118" stroke="#d8d2c4" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+          <defs>
+            <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+              <path d="M0,0 L6,3 L0,6" fill="#c2660b"/>
+            </marker>
+          </defs>
+          <text x="450" y="112" text-anchor="middle" fill="#8a4508" font-size="13" font-weight="700">進化の方向 →</text>
+
+          <g transform="translate(390, 228)">
+            <rect width="36" height="16" rx="6" fill="#16233b"/>
+            <circle cx="8" cy="16" r="5" fill="#faf7f1" stroke="#8a93a5"/>
+            <circle cx="28" cy="16" r="5" fill="#faf7f1" stroke="#8a93a5"/>
+          </g>
+        </svg>
+      </div>
+
+      <div style="overflow-x:auto; border-radius:12px; border:1px solid #e7e2d6; margin-bottom:24px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
+          <thead>
+            <tr>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">段階</th>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">車のナビ</th>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">AIの役割</th>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">人の役割</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">検索・自動化</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">ルートを表示</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">情報を返す</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">選ぶ・運転する</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">AIチャット</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">会話して条件を聞く</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">考える・下書きする</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">目的と条件を伝える・判断する</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">AIワークフロー</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">登録したルートを順番に走る</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">定型手順を自動でつなぐ</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">手順・承認箇所・例外対応を設計する</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">AIエージェント</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">給油・予約・迂回を段取りする</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">計画し、ツールを使い、実行する</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">任せる範囲を決める・重要判断をする</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">AGI</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">旅全体を理解するパートナー</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">幅広く学び、未知の課題に対応する</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">価値・目的・責任を持つ</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">ロボット</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">現地で動く旅のパートナー</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">見て・運んで・案内して・作業する</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">安全・目的・最終責任を担う</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Levels -->
+    <section id="levels" data-screen-label="レベル解説" style="padding:60px 0;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px;">メインストーリー：ナビの進化として理解する</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">レベル0からレベル5まで、仕事への置き換えと伝え方のポイントを整理します。</p>
+
+      <div style="border-radius:14px; overflow:hidden; margin-bottom:32px; box-shadow:0 12px 32px rgba(22,35,59,0.12);">
+        <image-slot id="levels-photo" style="width:100%; height:280px;" shape="rect" placeholder="運転席・カーナビ操作の写真をドロップ"></image-slot>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:0; position:relative;">
+
+        <div style="display:grid; grid-template-columns:76px 1fr; gap:20px; position:relative; padding-bottom:26px;">
+          <div style="position:absolute; left:37px; top:52px; bottom:0; width:2px; background:#e7e2d6;"></div>
+          <div style="width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.7rem; text-align:center; line-height:1.2; border:2px solid #8b95a1; background:#f1efe9; color:#6b7a94; position:relative; z-index:1;">Lv.0<br>地図</div>
+          <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:20px 24px;">
+            <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 6px; color:#16233b;">紙の地図：AIなし</h3>
+            <div style="color:#8b95a1; font-size:0.85rem; font-weight:600; margin-bottom:10px;">目的地・道順・渋滞・ガソリン残量を、すべて人が調べて判断</div>
+            <p style="color:#6b7a94; font-size:0.95rem; margin:0;">情報収集、資料作成、計算、メール文面、進捗確認を全部自分で行う。熟練者の頭の中に手順があり、再現しづらい。</p>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:76px 1fr; gap:20px; position:relative; padding-bottom:26px;">
+          <div style="position:absolute; left:37px; top:52px; bottom:0; width:2px; background:#e7e2d6;"></div>
+          <div style="width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.7rem; text-align:center; line-height:1.2; border:2px solid #c2660b; background:#fbf0e2; color:#c2660b; position:relative; z-index:1;">導入<br>検索</div>
+          <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:20px 24px;">
+            <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 6px; color:#16233b;">ルート検索ナビ：検索AI・従来の自動化</h3>
+            <div style="color:#c2660b; font-size:0.85rem; font-weight:600; margin-bottom:10px;">「東京駅まで最短で」と入れると候補ルートを返す。質問に一つの答えを出すAI</div>
+            <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 12px;">検索、FAQ、定型文作成、要約、翻訳。便利だが、目的設定・判断・実行は人が担う。</p>
+            <div style="margin-top:0; padding:12px 16px; background:#fdf1e4; border-left:3px solid #c2660b; border-radius:0 8px 8px 0; font-size:0.9rem; color:#2d3f5e; font-style:italic;">ナビが道を示しても、ハンドルを握るのは自分です。</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:76px 1fr; gap:20px; position:relative; padding-bottom:26px;">
+          <div style="position:absolute; left:37px; top:52px; bottom:0; width:2px; background:#e7e2d6;"></div>
+          <div style="width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.7rem; text-align:center; line-height:1.2; border:2px solid #c2660b; background:#fbf0e2; color:#c2660b; position:relative; z-index:1;">Lv.1<br>会話</div>
+          <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:20px 24px;">
+            <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 6px; color:#16233b;">会話できるナビ：AIチャット</h3>
+            <div style="color:#c2660b; font-size:0.85rem; font-weight:600; margin-bottom:10px;">「子どもが車酔いしやすいから休憩多めに」「高速代を抑えたい」と条件を会話で渡せる</div>
+            <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 12px;">「資料を要約して」ではなく「この顧客に伝わる提案の骨子を3案つくって」。運転手である人が目的地・制約・優先順位を言語化するほど精度が上がる。</p>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <span style="font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px; background:#f1efe9; color:#6b7a94; border:1px solid #e7e2d6;">ChatGPT — 万能な会話型ナビ</span>
+              <span style="font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px; background:#f1efe9; color:#6b7a94; border:1px solid #e7e2d6;">Claude — 長距離ナビ兼・副操縦士</span>
+              <span style="font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px; background:#f1efe9; color:#6b7a94; border:1px solid #e7e2d6;">Gemini — コネクテッドナビ</span>
+              <span style="font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px; background:#f1efe9; color:#6b7a94; border:1px solid #e7e2d6;">Perplexity — 調査ナビ</span>
+              <span style="font-size:0.72rem; font-weight:600; padding:3px 10px; border-radius:999px; background:#f1efe9; color:#6b7a94; border:1px solid #e7e2d6;">Copilot — 車載業務アシスト</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:76px 1fr; gap:20px; position:relative; padding-bottom:26px;">
+          <div style="position:absolute; left:37px; top:52px; bottom:0; width:2px; background:#e7e2d6;"></div>
+          <div style="width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.7rem; text-align:center; line-height:1.2; border:2px solid #a8560a; background:#f8ead4; color:#a8560a; position:relative; z-index:1;">Lv.2<br>ルート</div>
+          <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:20px 24px;">
+            <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 6px; color:#16233b;">決められた道を走る：AIワークフロー</h3>
+            <div style="color:#a8560a; font-size:0.85rem; font-weight:600; margin-bottom:10px;">出発ボタンで、あらかじめ決めた順番どおりに処理が進む専用ルート</div>
+            <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 12px;"><strong style="color:#16233b;">基本構造：</strong>きっかけ → 処理 → 連携 → 確認 → 記録</p>
+            <div style="border-left:4px solid #0f6e63; padding:16px 20px; background:#e6f1ee; border-radius:0 10px 10px 0; margin:0 0 12px;">
+              <h4 style="font-size:0.9rem; color:#0f6e63; margin:0 0 8px; font-weight:800;">FPplantsの例：面談後フォローワークフロー</h4>
+              <ol style="padding-left:1.2rem; color:#2d3f5e; font-size:0.88rem; margin:0;">
+                <li style="margin-bottom:4px;">面談記録を受け取る</li>
+                <li style="margin-bottom:4px;">決定事項・宿題・次回確認事項を抽出</li>
+                <li style="margin-bottom:4px;">お礼メールの下書きを作成</li>
+                <li style="margin-bottom:4px;">Notionへ保存し、担当FPへ確認依頼</li>
+                <li style="margin-bottom:0;"><strong>顧客への送信はFPが承認</strong></li>
+              </ol>
+            </div>
+            <div style="padding:12px 16px; background:#fdf1e4; border-left:3px solid #c2660b; border-radius:0 8px 8px 0; font-size:0.9rem; color:#2d3f5e; font-style:italic;">ワークフローは、AIに自由に運転させる仕組みではありません。安全なルートと手順を人が先に決め、繰り返し走らせる仕組みです。</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:76px 1fr; gap:20px; position:relative; padding-bottom:26px;">
+          <div style="position:absolute; left:37px; top:52px; bottom:0; width:2px; background:#e7e2d6;"></div>
+          <div style="width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.7rem; text-align:center; line-height:1.2; border:2px solid #8a4508; background:#f4e0c8; color:#8a4508; position:relative; z-index:1;">Lv.3<br>支援</div>
+          <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:20px 24px;">
+            <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 6px; color:#16233b;">運転支援から条件付き自律走行へ：AIエージェント</h3>
+            <div style="color:#8a4508; font-size:0.85rem; font-weight:600; margin-bottom:10px;">渋滞回避・給油提案・駐車場予約まで段取り。危険な交差点では人に確認</div>
+            <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 12px;"><strong style="color:#16233b;">4つの動き：</strong>理解する → 計画する → 実行する → 報告・確認する</p>
+            <div style="border-left:4px solid #0f6e63; padding:16px 20px; background:#e6f1ee; border-radius:0 10px 10px 0; margin:0 0 12px;">
+              <h4 style="font-size:0.9rem; color:#0f6e63; margin:0 0 8px; font-weight:800;">FPplantsの例：「来週の面談準備をして」</h4>
+              <ol style="padding-left:1.2rem; color:#2d3f5e; font-size:0.88rem; margin:0;">
+                <li style="margin-bottom:4px;">顧客情報と前回議事録を確認</li>
+                <li style="margin-bottom:4px;">家計・家族・目標の変化を抽出</li>
+                <li style="margin-bottom:4px;">関連する制度・金利の更新を調査</li>
+                <li style="margin-bottom:4px;">面談アジェンダと確認質問を作成</li>
+                <li style="margin-bottom:0;"><strong>最終提案・顧客への送信はFPが確認</strong></li>
+              </ol>
+            </div>
+            <div style="padding:12px 16px; background:#fdf1e4; border-left:3px solid #c2660b; border-radius:0 8px 8px 0; font-size:0.9rem; color:#2d3f5e; font-style:italic;">エージェントは"勝手に走るAI"ではない。人が決めた目的地と安全範囲の中で、状況に応じて運転を任せられるAIです。</div>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:76px 1fr; gap:20px; position:relative; padding-bottom:26px;">
+          <div style="position:absolute; left:37px; top:52px; bottom:0; width:2px; background:#e7e2d6;"></div>
+          <div style="width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.7rem; text-align:center; line-height:1.2; border:2px solid #0f6e63; background:#e6f1ee; color:#0f6e63; position:relative; z-index:1;">Lv.4<br>AGI</div>
+          <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:20px 24px;">
+            <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 6px; color:#16233b;">どんな目的地にも対応できる"汎用の運転パートナー"</h3>
+            <div style="color:#0f6e63; font-size:0.85rem; font-weight:600; margin-bottom:10px;">行き先だけでなく旅の意味を理解し、天候・家族の体調・予算まで考えながら最適な旅を一緒につくる</div>
+            <p style="color:#6b7a94; font-size:0.95rem; margin:0;">AGIは「人間を完全に不要にする自動運転」ではない。現在のAIはレベル1〜3の間を急速に進んでいる。大切なのは"AGIを待つこと"ではなく、今あるAIで人の時間を生み、人にしかできない仕事へ戻ること。</p>
+          </div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:76px 1fr; gap:20px; position:relative; padding-bottom:0;">
+          <div style="width:76px; height:76px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:0.7rem; text-align:center; line-height:1.2; border:2px solid #0a4a42; background:#dcece7; color:#0a4a42; position:relative; z-index:1;">Lv.5<br>身体</div>
+          <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:20px 24px;">
+            <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 6px; color:#16233b;">ロボット：AIが"身体"を持ち、現実世界で動く</h3>
+            <div style="color:#0a4a42; font-size:0.85rem; font-weight:600; margin-bottom:10px;">目的地に着いた後も、荷物を運び、道を案内し、必要な作業を手伝う"旅のパートナー"</div>
+            <p style="color:#6b7a94; font-size:0.95rem; margin:0;">ロボットの本質は人を置き換えることではない。移動・運搬・反復作業を担うことで、人が相談、共感、夢の設計、最後の責任に向き合える時間を取り戻すことにある。</p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Models -->
+    <section id="models" data-screen-label="モデル比較" style="padding:60px 0;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px;">モデル別の得意な運転</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">2026年7月時点での各AIの"ナビとしての個性"です。</p>
+
+      <div style="overflow-x:auto; border-radius:12px; border:1px solid #e7e2d6; margin-bottom:24px;">
+        <table style="width:100%; border-collapse:collapse; font-size:0.88rem;">
+          <thead>
+            <tr>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">AI</th>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">ナビに例えると</th>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">得意な場面</th>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">注意点</th>
+              <th style="background:#f1efe9; color:#16233b; font-weight:800; text-align:left; padding:14px 16px; white-space:nowrap;">最新（2026.7）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">ChatGPT</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">万能な会話型ナビ</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">発想、壁打ち、文章・画像・企画のたたき台</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">最新情報・数字・固有の事実は確認する</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">GPT-5.6（Sol/Terra/Luna）、ChatGPT Work</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">Claude</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">丁寧な長距離ナビ兼・副操縦士</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">長文読解、資料整理、論理的な文書作成、コード</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">外部の最新情報や実行範囲は環境設定に左右</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">CoworkがWeb・モバイル展開、バックグラウンド実行</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">Gemini</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">Google連携に強いコネクテッドナビ</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">検索、地図、Workspace、動画・画像の活用</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">情報源・権限・共有範囲を必ず確認</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">Gemini Spark（24時間クラウドエージェント）、Gemini 3.5</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">Perplexity等</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">出典を見せる調査ナビ</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">最新情報の下調べ、根拠付きリサーチ</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">検索結果を最終結論にせず一次情報まで確認</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">—</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">Copilot等</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">車載の業務アシスト</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">Microsoft 365内の文書・会議・メール業務</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">社内データの権限設計が前提</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">GPT-5.6がMicrosoft 365 Copilotの推奨モデルに</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">Grok</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">スピード重視のスポーツナビ</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">最新の話題・X（旧Twitter）上の動向把握、率直な壁打ち</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">回答の速さ・率直さと、事実確認の甘さは表裏一体</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">Grok 4.5 — 推論力とリアルタイム性を強化</td></tr>
+            <tr><td style="padding:12px 16px; border-top:1px solid #e7e2d6;"><strong style="color:#16233b;">Fable</strong></td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">物語を組み立てる企画ナビ</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">セミナー・提案書のストーリー構成、映像・ビジュアル企画</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">事実情報より表現・構成に強みが偏る</td><td style="padding:12px 16px; border-top:1px solid #e7e2d6; color:#6b7a94;">Fable 5 — マルチモーダル物語生成を強化</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:14px; padding:26px 30px;">
+        <p style="font-size:1.02rem; line-height:1.85; margin:0; color:#2d3f5e;">
+          <strong style="color:#16233b;">セミナーでの一言</strong><br>
+          ChatGPTは相談相手、Claudeは資料を読む副操縦士、Claude Codeは整備士、GeminiはGoogleとつながるナビ。<br>
+          ワークフローは、これらを決められた順番で動かす"専用ルート"。<br>
+          そしてエージェントは、状況に応じてルートも考えながら仕事を進める"運転支援チーム"になる。
+        </p>
+      </div>
+    </section>
+
+    <!-- AGI -->
+    <section id="agi" data-screen-label="AGI" style="padding:60px 0;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px;">AGIとは何か</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">特定作業だけでなく、人間のように幅広い領域で学び、考え、初めての問題にも対応できるAIの概念。</p>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:14px;">
+        <h3 style="font-size:1.05rem; font-weight:800; margin:0 0 8px; color:#16233b;">ナビでの表現</h3>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0;">行き先だけでなく、旅の意味を理解し、天候・家族の体調・予定変更・予算まで考えながら、初めての土地でも最適な旅を一緒につくれるパートナー。</p>
+      </div>
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px;">
+        <h3 style="font-size:1.05rem; font-weight:800; margin:0 0 8px; color:#16233b;">現時点での整理（2026年7月）</h3>
+        <ul style="padding-left:1.2rem; margin:0; color:#6b7a94; font-size:0.95rem;">
+          <li style="margin-bottom:4px;">現在のAIはレベル1〜3の間を<strong style="color:#16233b;">急速に進んでいる</strong>（特にエージェント領域）</li>
+          <li style="margin-bottom:4px;">AGIの定義や到達時期には業界で合意がない</li>
+          <li style="margin-bottom:4px;">GPT-5.6の「Agents' Last Exam」など、長時間の専門業務を評価する指標が登場し始めたが、AGI到達の証明ではない</li>
+          <li>大切なのは"AGIを待つこと"ではなく、<strong style="color:#16233b;">今あるAIで人の時間を生み、人にしかできない仕事へ戻ること</strong></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Examples -->
+    <section id="examples" data-screen-label="具体例" style="padding:60px 0;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px;">具体例：今あるAIは、ナビのどこにいるか</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">保険・FP業務に即した依頼例と、人が担うべきことの整理です。</p>
+
+      <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:24px; align-items:stretch; margin-bottom:28px;">
+        <div style="border-radius:14px; overflow:hidden; box-shadow:0 12px 32px rgba(22,35,59,0.12);">
+          <image-slot id="examples-photo" style="width:100%; height:100%; min-height:220px;" shape="rect" placeholder="FPが顧客と面談している写真をドロップ"></image-slot>
+        </div>
+        <div style="background:#fff; border:1px solid #e7e2d6; border-radius:14px; padding:24px; display:flex; flex-direction:column; justify-content:center;">
+          <p style="font-size:0.95rem; color:#2d3f5e; margin:0;">
+            どの依頼も、<strong style="color:#16233b;">最終的な判断と責任は人に残る</strong>という前提で書かれています。
+            ナビは道を示し、時に運転を手伝いますが、行き先を決め、顧客に向き合うのはFP自身です。
+          </p>
+        </div>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:14px;">
+        <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 10px; color:#16233b; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">ChatGPT｜何でも相談できる"会話型ナビ" <span style="font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:5px; background:#fbf0e2; color:#c2660b;">Lv.1</span></h3>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 8px;"><strong style="color:#16233b;">依頼例：</strong>「来月のAI導入研修の企画を考えたい。保険代理店の経営者向けに、60分の構成を3案出して」</p>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0;">条件を会話しながら整理し、企画・文章・画像・表のたたき台をつくる。<strong style="color:#16233b;">人が担うこと：</strong>相手に合う案を選ぶ、事実確認、最終表現に責任を持つ。</p>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:14px;">
+        <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 10px; color:#16233b; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">Claude｜長い資料を読み切る"長距離ナビ兼・副操縦士" <span style="font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:5px; background:#fbf0e2; color:#c2660b;">Lv.1</span></h3>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 8px;"><strong style="color:#16233b;">依頼例：</strong>「この打ち合わせ記録と提案書を読んで、先方の課題・決定事項・次回までの宿題を整理して」</p>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0;">長文資料を読み、論点・矛盾・抜け漏れを丁寧に整理。<strong style="color:#16233b;">人が担うこと：</strong>資料の共有範囲を決める、顧客の本音を読み、交渉や最終判断をする。</p>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:14px;">
+        <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 10px; color:#16233b; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">Claude Code｜画面の裏側で作業する"整備士つきナビ" <span style="font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:5px; background:#f4e0c8; color:#8a4508;">Lv.3</span></h3>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 8px;"><strong style="color:#16233b;">依頼例：</strong>「このWebアプリで、顧客の面談予定を一覧表示する画面を追加して。既存のデザインとテストを保って」</p>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0;">コードを読み、実装し、テストまで進める。<strong style="color:#16233b;">人が担うこと：</strong>要件、優先順位、セキュリティ、公開可否を決め、変更内容をレビューする。</p>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:14px;">
+        <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 10px; color:#16233b; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">Gemini｜Googleの地図や予定表とつながる"コネクテッドナビ" <span style="font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:5px; background:#f8ead4; color:#a8560a;">Lv.1〜3</span></h3>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 8px;"><strong style="color:#16233b;">依頼例：</strong>「来週のGoogleカレンダーを見て、空き時間に合わせた顧客フォローの優先順位案をつくって」</p>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0;">Google上の情報と結び付けて考える。<strong style="color:#16233b;">人が担うこと：</strong>接続する情報と権限を管理し、顧客への送信・約束は確認する。</p>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:14px;">
+        <h3 style="font-size:1.02rem; font-weight:800; margin:0 0 10px; color:#16233b; display:flex; align-items:center; gap:10px; flex-wrap:wrap;">AIエージェント｜複数のナビ機能を束ねた"運転代行の補助者" <span style="font-size:0.7rem; font-weight:700; padding:2px 8px; border-radius:5px; background:#f4e0c8; color:#8a4508;">Lv.3</span></h3>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0 0 8px;"><strong style="color:#16233b;">依頼例：</strong>「金利・制度変更・前回面談メモを確認して、来週の面談対象者ごとに準備メモを作り、担当者にレビュー依頼を出して」</p>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0;">調査、資料作成、予定確認、タスク登録などを順番に実行。<strong style="color:#16233b;">人が担うこと：</strong>任せる境界線を決める。対外送信、契約、支払い、投資・保険の個別判断は人が承認する。</p>
+      </div>
+
+    </section>
+
+    <!-- Risks -->
+    <section id="risks" data-screen-label="規制の緩いAIとリスク" style="padding:60px 0;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px;">規制の緩いAIとそのリスク</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">整備された道だけではありません。ガードレールの薄い"裏道ナビ"も同時に増えています。</p>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-bottom:24px;">
+        <div style="background:#fff; border:1px solid #e7e2d6; border-left:4px solid #b8452f; border-radius:10px; padding:20px;">
+          <h4 style="font-size:0.98rem; font-weight:800; color:#16233b; margin:0 0 8px;">なりすまし・偽動画生成</h4>
+          <p style="font-size:0.87rem; color:#6b7a94; margin:0;">音声・顔を合成する生成AIが安価に出回り、経営者や家族を装った送金詐欺・なりすまし電話に悪用される例が増加。</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e7e2d6; border-left:4px solid #b8452f; border-radius:10px; padding:20px;">
+          <h4 style="font-size:0.98rem; font-weight:800; color:#16233b; margin:0 0 8px;">検閲耐性を売りにするモデル</h4>
+          <p style="font-size:0.87rem; color:#6b7a94; margin:0;">「制限が少ない」ことを謳うオープンウェイト系・改造モデルは、事実確認や安全装置が弱く、誤情報や違法な指南を出力するリスクがある。</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e7e2d6; border-left:4px solid #b8452f; border-radius:10px; padding:20px;">
+          <h4 style="font-size:0.98rem; font-weight:800; color:#16233b; margin:0 0 8px;">過剰な権限を持つ自律エージェント</h4>
+          <p style="font-size:0.87rem; color:#6b7a94; margin:0;">承認なしで送金・送信・削除まで実行できる設定は、誤操作や乗っ取り時の被害を一気に広げる。</p>
+        </div>
+        <div style="background:#fff; border:1px solid #e7e2d6; border-left:4px solid #b8452f; border-radius:10px; padding:20px;">
+          <h4 style="font-size:0.98rem; font-weight:800; color:#16233b; margin:0 0 8px;">感情的に依存させるチャットボット</h4>
+          <p style="font-size:0.87rem; color:#6b7a94; margin:0;">相談・恋愛・友人ロールを演じるアプリが未成年や孤立した利用者に強く依存され、不適切な助言に気づけないケースが報告されている。</p>
+        </div>
+      </div>
+
+      <div style="background:#16233b; border-radius:14px; padding:26px 30px;">
+        <p style="font-size:1rem; line-height:1.85; margin:0; color:#e8ecf3;">
+          <strong style="color:#e8c99a;">FPplantsとしての姿勢：</strong>
+          出所の分からないナビは使わない。業務利用は提供元・データの扱い・承認フローが明確なAIに限定し、
+          顧客対応・送金・契約に関わる判断は必ず人が最終確認する。
+        </p>
+      </div>
+    </section>
+
+    <!-- Choice -->
+    <section id="choice" data-screen-label="一つだけ選ぶなら" style="padding:60px 0;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px;">もし私が一つだけAIを選べと言われたら？</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">よく聞かれる質問に、あえて一つだけで答えるなら。</p>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:14px; padding:30px; margin-bottom:20px;">
+        <div style="display:inline-block; font-size:0.72rem; font-weight:700; padding:4px 12px; border-radius:999px; background:#e6f1ee; color:#0a4a42; margin-bottom:14px;">個人的な結論</div>
+        <h3 style="font-size:1.15rem; font-weight:800; margin:0 0 10px; color:#16233b;">Notionを選びます</h3>
+        <p style="color:#6b7a94; font-size:0.95rem; margin:0;">
+          理由はAIの賢さそのものではなく、<strong style="color:#16233b;">情報の置き場所と一体になっているから</strong>。
+          面談記録・顧客情報・ワークフローの記録が同じ場所に蓄積され、そこにAIが直接アクセスして考える。
+          「ナビ」を選ぶ以前に、<strong style="color:#16233b;">走った道の記録を持つ場所</strong>を一つに決めることが、
+          結局どのAIとも組みやすい土台になります。
+        </p>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px;">
+        <div style="background:#faf7f1; border:1px solid #e7e2d6; border-radius:10px; padding:16px; font-size:0.87rem; color:#6b7a94;"><strong style="color:#16233b; display:block; margin-bottom:4px;">発想を広げたい日は</strong>ChatGPTに相談する</div>
+        <div style="background:#faf7f1; border:1px solid #e7e2d6; border-radius:10px; padding:16px; font-size:0.87rem; color:#6b7a94;"><strong style="color:#16233b; display:block; margin-bottom:4px;">長い資料を読ませたい日は</strong>Claudeに任せる</div>
+        <div style="background:#faf7f1; border:1px solid #e7e2d6; border-radius:10px; padding:16px; font-size:0.87rem; color:#6b7a94;"><strong style="color:#16233b; display:block; margin-bottom:4px;">それでも一つ選ぶなら</strong>記録の土台となるNotion</div>
+      </div>
+    </section>
+
+    <!-- Action -->
+    <section id="action" data-screen-label="自社への落とし込み" style="padding:60px 0 20px;">
+      <h2 style="font-size:clamp(1.4rem,3vw,1.85rem); font-weight:900; color:#16233b; margin:0 0 10px;">自社への落とし込み</h2>
+      <p style="color:#6b7a94; max-width:720px; margin:0 0 30px;">何を任せ、どこに人が残り、どう安全に始めるか。</p>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:14px;">
+        <h3 style="font-size:1.05rem; font-weight:800; margin:0 0 10px; color:#16233b;">ステップ1：今いるレベルを確認する</h3>
+        <ul style="padding-left:1.2rem; margin:0; color:#6b7a94; font-size:0.95rem;">
+          <li style="margin-bottom:4px;">検索・ChatGPTで情報を得ているだけ → レベル0〜1</li>
+          <li style="margin-bottom:4px;">面談後の定型処理を自動化している → レベル2</li>
+          <li>複数ステップの準備をAIに任せ始めている → レベル3</li>
+        </ul>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:14px;">
+        <h3 style="font-size:1.05rem; font-weight:800; margin:0 0 10px; color:#16233b;">ステップ2：最初の一歩を決める</h3>
+        <ul style="padding-left:1.2rem; margin:0; color:#6b7a94; font-size:0.95rem;">
+          <li style="margin-bottom:4px;"><strong style="color:#16233b;">レベル1から：</strong>面談前の壁打ち、提案骨子のたたき台、お礼メールの下書き</li>
+          <li style="margin-bottom:4px;"><strong style="color:#16233b;">レベル2から：</strong>面談記録の要約→Notion保存→担当通知のワークフロー</li>
+          <li><strong style="color:#16233b;">レベル3から：</strong>面談準備の一連作業をCowork / ChatGPT Workに委任（承認は人）</li>
+        </ul>
+      </div>
+
+      <div style="background:#fff; border:1px solid #e7e2d6; border-radius:12px; padding:22px 24px; margin-bottom:30px;">
+        <h3 style="font-size:1.05rem; font-weight:800; margin:0 0 10px; color:#16233b;">ステップ3：守るべき原則</h3>
+        <ul style="padding-left:1.2rem; margin:0; color:#6b7a94; font-size:0.95rem;">
+          <li style="margin-bottom:4px;">顧客への送信・契約・投資判断は必ず人が承認</li>
+          <li style="margin-bottom:4px;">個人情報の取り扱いルールを先に決める</li>
+          <li style="margin-bottom:4px;">小さく始めて、うまくいった手順だけをワークフロー化する</li>
+          <li>AIの出力は「たたき台」。最終責任は常に人にある</li>
+        </ul>
+      </div>
+
+      <div style="position:relative; border-radius:14px; overflow:hidden;">
+        <image-slot id="closing-photo" style="width:100%; height:320px;" shape="rect" placeholder="FPplantsのチーム・オフィス写真をドロップ"></image-slot>
+        <div style="position:absolute; inset:0; background:linear-gradient(180deg, rgba(22,35,59,0.15), rgba(22,35,59,0.88)); display:flex; align-items:flex-end; padding:36px; pointer-events:none;">
+          <p style="font-size:1.08rem; line-height:1.9; margin:0; color:#e8ecf3;">
+            AIが進化しても、<strong style="color:#e8c99a;">目的地を決めるのは人</strong>です。<br>
+            AIやロボットは最短ルートを提案し、作業を手伝えても、<br>
+            <strong style="color:#e8c99a;">どんな人生にしたいか、誰のために進むか</strong>は決められない。<br><br>
+            だからこそAIを使って、作業に奪われていた時間を、<br>
+            人の夢や対話に返していく。
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer style="text-align:center; padding:44px 24px 56px; color:#8a93a5; font-size:0.85rem; background:#16233b;">
+    <p style="margin:0; color:#e8c99a; font-weight:700;">FPplants ｜ AIチャットからAGIへ：カーナビでわかるAIの現在地</p>
+    <p style="margin-top:8px; color:#8a93a5;">2026年7月11日セミナー資料 ｜ 最終更新：2026年7月10日</p>
+  </footer>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  state = { active: 'updates' };
+
+  componentDidMount() {
+    this._observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          this.setState({ active: entry.target.id });
+        }
+      });
+    }, { rootMargin: '-20% 0px -60% 0px' });
+
+    this._ids = ['updates','diagram','levels','models','agi','examples','risks','choice','action'];
+    this._ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) this._observer.observe(el);
+    });
+  }
+
+  componentWillUnmount() {
+    if (this._observer) this._observer.disconnect();
+  }
+
+  renderVals() {
+    const items = [
+      ['updates','最新動向'], ['diagram','進化図'], ['levels','レベル解説'],
+      ['models','モデル比較'], ['agi','AGI'], ['examples','具体例'],
+      ['risks','リスク'], ['choice','一つだけ選ぶなら'], ['action','自社への落とし込み']
+    ];
+    const active = this.state.active;
+    const navItems = items.map(([id, label]) => {
+      const isActive = id === active;
+      const style = `flex-shrink:0; color:${isActive ? '#0a4a42' : '#6b7a94'}; font-size:0.78rem; font-weight:${isActive ? 700 : 500}; padding:6px 14px; border-radius:999px; border:1px solid ${isActive ? '#0a4a42' : 'transparent'}; background:${isActive ? '#e6f1ee' : 'transparent'}; white-space:nowrap; transition:all 0.15s;`;
+      return { href: '#' + id, label, style };
+    });
+    return { navItems };
+  }
+}
+</script>
+</body>
+</html>
